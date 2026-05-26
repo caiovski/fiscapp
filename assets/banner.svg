@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%">
+  <defs>
+    <!-- Gradientes de Verde Modernos -->
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B" />
+      <stop offset="30%" stop-color="#047857" />
+      <stop offset="70%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    
+    <style>
+      /* Animação do Pin de GPS */
+      @keyframes floatPin {
+        0% { transform: translate(0, -35px) scale(1.2); }
+        50% { transform: translate(0, -45px) scale(1.25); filter: drop-shadow(0 10px 15px rgba(52,211,153,0.6)); }
+        100% { transform: translate(0, -35px) scale(1.2); }
+      }
+      .gps-pin {
+        animation: floatPin 2.5s ease-in-out infinite;
+        transform-origin: 0px -36px;
+      }
+      
+      /* Animação do Pulsar no interior do Pin */
+      @keyframes pulseDot {
+        0% { r: 5; opacity: 1; fill: #064E3B; }
+        50% { r: 9; opacity: 0.7; fill: #10B981; }
+        100% { r: 5; opacity: 1; fill: #064E3B; }
+      }
+      .gps-dot {
+        animation: pulseDot 1.8s ease-in-out infinite;
+      }
+
+      /* Animação do tracejado da rodovia simulando movimento super rápido */
+      @keyframes moveRoad {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -35; }
+      }
+      .road-stripe {
+        animation: moveRoad 0.8s linear infinite;
+      }
+
+      /* Animação suave de ondulação das ondas do fundo */
+      @keyframes pulseWaves {
+        0% { opacity: 0.15; transform: translate(600px, 200px) scale(1); }
+        50% { opacity: 0.4; transform: translate(600px, 200px) scale(1.08) rotate(1deg); }
+        100% { opacity: 0.15; transform: translate(600px, 200px) scale(1); }
+      }
+      .background-wave-1 {
+        animation: pulseWaves 7s ease-in-out infinite;
+      }
+      .background-wave-2 {
+        animation: pulseWaves 5s ease-in-out infinite;
+      }
+      
+      /* Animação de digitação do título (sutil brilho) */
+      @keyframes titleGlow {
+        0% { text-shadow: 0 0 5px rgba(255,255,255,0); fill: #FFFFFF; }
+        50% { text-shadow: 0 0 25px rgba(52,211,153,0.8); fill: #E8FDF5; }
+        100% { text-shadow: 0 0 5px rgba(255,255,255,0); fill: #FFFFFF; }
+      }
+      .main-title {
+        animation: titleGlow 3.5s ease-in-out infinite;
+      }
+
+      /* Animação das Nuvens */
+      @keyframes moveCloud {
+        0% { transform: translateX(-150px); }
+        100% { transform: translateX(1350px); }
+      }
+      .cloud-slow {
+        animation: moveCloud 35s linear infinite;
+      }
+      .cloud-fast {
+        animation: moveCloud 22s linear infinite;
+      }
+
+      /* Animação das Estrelas / Pontos de dados */
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.2; transform: scale(0.8); }
+        50% { opacity: 0.9; transform: scale(1.3); fill: #34D399; }
+      }
+      .star-1 { animation: twinkle 3s ease-in-out infinite; }
+      .star-2 { animation: twinkle 4s ease-in-out infinite 1s; }
+      .star-3 { animation: twinkle 2.5s ease-in-out infinite 0.5s; }
+      .star-4 { animation: twinkle 5s ease-in-out infinite 2s; }
+
+      /* Animação das Badges em cascata (Bounce e Brilho) */
+      @keyframes badgePulse {
+        0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+        50% { transform: translateY(-4px) scale(1.03); filter: brightness(1.2); }
+      }
+      .badge-1 { animation: badgePulse 4s ease-in-out infinite; }
+      .badge-2 { animation: badgePulse 4s ease-in-out infinite 1.3s; }
+      .badge-3 { animation: badgePulse 4s ease-in-out infinite 2.6s; }
+
+      /* Animação de varredura de radar (onda de pulsação na base do GPS) */
+      @keyframes radarSweep {
+        0% { transform: scale(0.2); opacity: 0.8; }
+        100% { transform: scale(1.8); opacity: 0; }
+      }
+      .radar-wave {
+        animation: radarSweep 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+        transform-origin: 0px 0px;
+      }
+    </style>
+  </defs>
+
+  <!-- Fundo com gradiente -->
+  <rect width="1200" height="400" rx="20" fill="url(#greenGrad)" />
+  
+  <!-- Detalhes de Grade/Linhas tecnológicas de fundo -->
+  <g opacity="0.08">
+    <path d="M 0,50 L 1200,50 M 0,100 L 1200,100 M 0,150 L 1200,150 M 0,200 L 1200,200 M 0,250 L 1200,250 M 0,300 L 1200,300 M 0,350 L 1200,350" stroke="#FFFFFF" stroke-width="1" />
+    <path d="M 100,0 L 100,400 M 200,0 L 200,400 M 300,0 L 300,400 M 400,0 L 400,400 M 500,0 L 500,400 M 600,0 L 600,400 M 700,0 L 700,400 M 800,0 L 800,400 M 900,0 L 900,400 M 1000,0 L 1000,400 M 1100,0 L 1100,400" stroke="#FFFFFF" stroke-width="1" />
+  </g>
+
+  <!-- Nuvens flutuantes animadas no céu -->
+  <g opacity="0.12">
+    <!-- Nuvem 1 (lenta) -->
+    <path class="cloud-slow" d="M 120,80 C 135,80 145,70 145,55 C 145,40 135,30 120,30 C 115,30 110,32 105,35 C 100,20 85,10 70,10 C 50,10 35,25 35,45 C 35,48 36,52 38,55 C 28,58 20,68 20,80 C 20,95 32,107 47,107 L 120,107 Z" fill="#FFFFFF" />
+    <!-- Nuvem 2 (rápida) -->
+    <path class="cloud-fast" d="M 400,50 C 410,50 417,43 417,33 C 417,23 410,16 400,16 C 396,16 392,18 389,20 C 385,10 375,3 365,3 C 350,3 338,15 338,30 C 338,32 339,34 340,36 C 332,38 326,45 326,53 C 326,63 334,71 345,71 L 400,71 Z" fill="#FFFFFF" />
+  </g>
+
+  <!-- Estrelas de dados / Pontos brilhantes cintilantes -->
+  <g>
+    <circle class="star-1" cx="150" cy="180" r="4" fill="#A7F3D0" />
+    <circle class="star-2" cx="280" cy="80" r="3" fill="#34D399" />
+    <circle class="star-3" cx="950" cy="100" r="5" fill="#A7F3D0" />
+    <circle class="star-4" cx="1050" cy="220" r="3" fill="#34D399" />
+    <circle class="star-2" cx="80" cy="300" r="4" fill="#34D399" />
+    <circle class="star-1" cx="1120" cy="60" r="4.5" fill="#A7F3D0" />
+  </g>
+
+  <!-- Ondas decorativas de fundo animadas -->
+  <path class="background-wave-1" d="M -500,150 Q -300,-50 -100,100 T 300,50 T 500,150" fill="none" stroke="url(#accentGrad)" stroke-width="4" opacity="0.2" transform="translate(600, 200)" />
+  <path class="background-wave-2" d="M -400,180 Q -200,20 0,120 T 400,80 T 600,180" fill="none" stroke="url(#accentGrad)" stroke-width="3" opacity="0.15" transform="translate(600, 200)" />
+
+  <!-- Desenho Abstrato de Rodovia em Perspectiva -->
+  <g transform="translate(600, 200)">
+    <!-- A Estrada -->
+    <path d="M -80,200 L -10,0 L 10,0 L 80,200 Z" fill="url(#roadGrad)" />
+    <!-- Linhas laterais da estrada (brilho neon verde) -->
+    <line x1="-80" y1="200" x2="-10" y2="0" stroke="#10B981" stroke-width="4.5" filter="drop-shadow(0 0 3px #10B981)" />
+    <line x1="80" y1="200" x2="10" y2="0" stroke="#10B981" stroke-width="4.5" filter="drop-shadow(0 0 3px #10B981)" />
+    <!-- Linha tracejada central com animação -->
+    <line class="road-stripe" x1="0" y1="200" x2="0" y2="0" stroke="#34D399" stroke-width="4" stroke-dasharray="20,15" />
+    
+    <!-- Onda do Radar / Pulso do GPS na base da estrada -->
+    <ellipse class="radar-wave" cx="0" cy="0" rx="40" ry="12" fill="none" stroke="#34D399" stroke-width="2" />
+    
+    <!-- Ícone de Localização / Pin no topo da estrada com animação -->
+    <g class="gps-pin" transform="translate(0, -35) scale(1.2)">
+      <path d="M 0,0 C -12,-12 -18,-24 -18,-36 C -18,-50 -8,-58 0,-58 C 8,-58 18,-50 18,-36 C 18,-24 12,-12 0,0 Z" fill="#34D399" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.3))" />
+      <circle class="gps-dot" cx="0" cy="-36" r="6" fill="#064E3B" />
+    </g>
+  </g>
+
+  <!-- Título principal -->
+  <text class="main-title" x="600" y="110" font-family="'Inter', 'Fira Code', 'Segoe UI', sans-serif" font-size="46" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">
+    FISCALIZAÇÃO DE RODOVIAS
+  </text>
+
+  <!-- Subtítulo -->
+  <text x="600" y="155" font-family="'Inter', 'Fira Code', 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#A7F3D0" text-anchor="middle" letter-spacing="8">
+    SISTEMA MÓVEL OFFLINE-FIRST
+  </text>
+  
+  <!-- Badges / Tags visuais de status animadas em cascata -->
+  <g transform="translate(600, 340)">
+    <!-- Badge 1 -->
+    <g class="badge-1">
+      <rect x="-240" y="-20" width="150" height="35" rx="10" fill="#064E3B" stroke="#10B981" stroke-width="1.5" />
+      <text x="-165" y="2" font-family="sans-serif" font-size="12" font-weight="bold" fill="#34D399" text-anchor="middle">EXPO SDK 54</text>
+    </g>
+
+    <!-- Badge 2 -->
+    <g class="badge-2">
+      <rect x="-75" y="-20" width="150" height="35" rx="10" fill="#064E3B" stroke="#10B981" stroke-width="1.5" />
+      <text x="0" y="2" font-family="sans-serif" font-size="12" font-weight="bold" fill="#34D399" text-anchor="middle">SQLITE WAL</text>
+    </g>
+
+    <!-- Badge 3 -->
+    <g class="badge-3">
+      <rect x="90" y="-20" width="150" height="35" rx="10" fill="#064E3B" stroke="#10B981" stroke-width="1.5" />
+      <text x="165" y="2" font-family="sans-serif" font-size="12" font-weight="bold" fill="#34D399" text-anchor="middle">JEST 100% COV</text>
+    </g>
+  </g>
+</svg>
